@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fantol Stitches | Fashion & Tailoring</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =======================
+   GLOBAL STYLES
+======================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#fff;
+  color:#333;
+  line-height:1.6;
+}
+
+a{text-decoration:none;color:inherit}
+
+/* =======================
+   HEADER & NAV
+======================= */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 8%;
+  background:#111;
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:700;
+}
+
+nav{
+  display:flex;
+  gap:25px;
+}
+
+nav a{
+  font-weight:500;
+  color:#fff;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* =======================
+   HERO SECTION
+======================= */
+.hero{
+  height:85vh;
+  background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+  url("https://images.unsplash.com/photo-1520975916090-3105956dac38") center/cover no-repeat;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:48px;
+}
+
+.hero p{
+  max-width:600px;
+  margin-top:15px;
+  font-size:18px;
+}
+
+.btn{
+  margin-top:25px;
+  padding:12px 30px;
+  background:#c9a24d;
+  color:#111;
+  border-radius:30px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.btn:hover{
+  background:#fff;
+}
+
+/* =======================
+   SECTIONS
+======================= */
+section{
+  padding:70px 8%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.section-title h2{
+  font-size:32px;
+}
+
+/* =======================
+   ABOUT
+======================= */
+.about{
+  max-width:800px;
+  margin:auto;
+  text-align:center;
+}
+
+/* Services Grid */
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  padding: 0 8%;
+  margin-bottom: 50px;
+}
+
+/* Uploaded Designs Grid - Mobile Only */
+.uploaded-gallery {
+  display: none; /* hidden on desktop by default */
+  gap: 10px;
+  padding: 10px;
+}
+
+.uploaded-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.05);
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 10px;
+}
+
+.uploaded-card img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px 12px 0 0;
+}
+
+.uploaded-card .uploaded-title {
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #111;
+}
+
+.uploaded-card button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  background: red;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.uploaded-card button:hover {
+  background: darkred;
+}
+
+/* Show 3x3 grid only on mobile screens */
+@media (max-width: 768px) {
+  .uploaded-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* =======================
+   CONTACT + BOOKING
+======================= */
+.contact-section{
+  background:#f9f9f9;
+}
+
+.contact-wrapper{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.contact-card{
+  background:#fff;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.contact-card h3{
+  margin-bottom:20px;
+  text-align:center;
+}
+
+.contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  padding:14px;
+  font-size:15px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+.contact-form textarea{
+  min-height:120px;
+  resize:none;
+}
+
+.contact-form button{
+  padding:14px;
+  background:#111;
+  color:#fff;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.contact-form button:hover{
+  background:#c9a24d;
+  color:#111;
+}
+
+.flash{
+  background:#e6ffe6;
+  padding:10px;
+  border-radius:8px;
+  color:#0a7a0a;
+  text-align:center;
+  margin-bottom:15px;
+}
+
+/* =======================
+   FOOTER
+======================= */
+footer{
+  background:#000;
+  color:#aaa;
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+}
+
+/* =======================
+   ANIMATIONS
+======================= */
+.fade-in{opacity:0;animation:fade 1s forwards}
+.delay{animation-delay:.5s}
+.slide-up{opacity:0;transform:translateY(40px);animation:slide 1s forwards}
+.zoom{animation:zoom .8s ease}
+
+@keyframes fade{to{opacity:1}}
+@keyframes slide{to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(.9)}}
+
+/* =======================
+   WHATSAPP FLOAT BUTTON
+======================= */
+.whatsapp-float{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:#25D366;
+  color:#fff;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+  z-index:2000;
+}
+
+/* =======================
+   MOBILE RESPONSIVE
+======================= */
+@media(max-width:768px){
+  nav{display:none;position:absolute;top:65px;right:8%;background:#111;flex-direction:column;padding:15px;gap:15px;border-radius:8px}
+  nav.show{display:flex}
+  .menu-toggle{display:block}
+  .hero h1{font-size:34px}
+  .hero p{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Fantol Stitches</div>
+  <div class="menu-toggle" id="menuToggle">☰</div>
+  <nav id="navMenu">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('designs') }}">Our Designs</a>
+    <a href="{{ url_for('index') }}#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 class="fade-in">Where Style Meets Precision</h1>
+  <p class="fade-in delay">
+    Premium fashion design and expert tailoring crafted to fit your confidence.
+  </p>
+  <a href="{{ url_for('designs') }}" class="btn fade-in delay">Explore Our Designs</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="slide-up">
+  <div class="section-title">
+    <h2>About Fantol Stitches</h2>
+  </div>
+  <div class="about">
+    <p>
+      Fantol Stitches is committed to excellence, precision, and elegance.
+      We create custom outfits that reflect your style and fit perfectly.
+    </p>
+  </div>
+</section>
+
+<section id="services">
+  <h2 style="text-align:center; margin-bottom:30px; font-size:32px; color:#111;">Our Services</h2>
+
+  <!-- Services Grid -->
+  <div class="services">
+    <!-- Static Service Cards -->
+    <div class="service-card">
+      <img src="/static/images/bridal.jpg" alt="Bridal Wear">
+      <div class="service-info">Bridal Wear</div>
+    </div>
+    <div class="service-card">
+      <img src="/static/images/non_bridal.jpg" alt="Non-Bridal / Casual">
+      <div class="service-info">Non-Bridal / Casual</div>
+    </div>
+    <div class="service-card">
+      <img src="/static/images/alterations.jpg" alt="Alterations">
+      <div class="service-info">Alterations</div>
+    </div>
+    <div class="service-card">
+      <img src="/static/images/fashion_design.jpg" alt="Fashion Design / Styling">
+      <div class="service-info">Fashion Design / Styling</div>
+    </div>
+
+    {% for design in designs[:10] %}
+<div class="uploaded-card">
+  <img src="{{ design[2] }}" alt="{{ design[1] }}">
+  <div class="uploaded-title">{{ design[1] }}</div>
+  </form>
+</div>
+{% endfor %}
+  </div>
+
+</section>
+
+
+
+<!-- CONTACT + BOOKING -->
+<section id="contact" class="contact-section">
+  <div class="section-title slide-up">
+    <h2>Get in Touch</h2>
+    <p>Send us a message or book an appointment</p>
+  </div>
+
+  <div class="contact-wrapper">
+
+    <!-- CONTACT CARD -->
+    <div class="contact-card zoom">
+      <h3>Contact Us</h3>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          {% for msg in messages %}
+            <p class="flash">{{ msg }}</p>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" class="contact-form">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/2348012345678?text=Hello%20Fantol%20Stitches,%20I%20would%20like%20to%20make%20an%20enquiry."
+   class="whatsapp-float"
+   target="_blank">
+  💬
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Fantol Stitches. All Rights Reserved.</p>
+</footer>
+
+<!-- JS -->
+<script>
+// Mobile menu toggle
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+menuToggle.addEventListener("click", ()=>{ navMenu.classList.toggle("show"); });
+</script>
+
+</body>
+</html>
